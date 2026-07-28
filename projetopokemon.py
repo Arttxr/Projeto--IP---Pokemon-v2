@@ -1,3 +1,4 @@
+1
 import random
 import os
 
@@ -10,10 +11,13 @@ caminho_pc = os.path.join(PASTA_ATUAL, "pc.txt")
 caminho_tipos = os.path.join(PASTA_ATUAL, "tipos.txt")
 caminho_pokedex = os.path.join(PASTA_ATUAL, "pokedex.txt")
 caminho_pokedex_brilhante = os.path.join(PASTA_ATUAL, "pokedex_brilhante.txt")
-
+caminho_descricoes = os.path.join(PASTA_ATUAL, "descricoes.txt")
 
 with open(caminho_pokemons, "r", encoding="utf-8") as arquivo:
     pokemons = [p.strip().replace('"', '') for p in arquivo.read().split(',')]
+
+with open(caminho_descricoes, "r", encoding="utf-8") as arquivo:
+    descricoes = [p.strip() for p in arquivo.read().split(',')]
     
 numeros = list(range(1,152))
 
@@ -112,9 +116,7 @@ def pesquisarNaPokedex(pokedex, pokedex_brilhante):
         print("Opção inválida.")
         return
 
-    pokemonApesquisar = input(
-        "Qual nome ou número do Pokémon você quer encontrar? (Ex: #2 // Ivysaur): "
-    ).strip().lower()
+    pokemonApesquisar = input("Qual nome ou número do Pokémon você quer encontrar? (Ex: #2 // Ivysaur): ").strip().lower()
 
     for pokemon in lista:
         dados = pokemon.split()
@@ -127,6 +129,10 @@ def pesquisarNaPokedex(pokedex, pokedex_brilhante):
 
         if pokemonApesquisar == numero or pokemonApesquisar == nome:
             print(pokemon)
+
+            indice = int(numero.replace('#','')) -1
+            print (descricoes[indice])
+
             return
 
     print("Pokémon não registrado.")
