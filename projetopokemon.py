@@ -51,7 +51,7 @@ def iniciarUsuario():
 
 #funçoes da pokedex!
 def registrarPokemon(pokemons, tipos):#gera um pokémon aleatório da região de kanto para ser capturado
-    numeroTirado = random.randint(1, 152)
+    numeroTirado = random.randint(1, 151)
     indice = numeroTirado - 1
 
     print("=" * 20)
